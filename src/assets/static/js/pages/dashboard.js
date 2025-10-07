@@ -1,3 +1,33 @@
+// Fetch data from JSON and initialize charts
+async function initializeCharts() {
+  let chartData = {
+    profileVisitChart: {
+      data: [9, 20, 30, 20, 10, 20, 30, 20, 10, 20, 30, 20],
+      categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    visitorsProfile: {
+      series: [70, 30],
+      labels: ["Male", "Female"]
+    }
+  };
+
+  // Try to fetch data from JSON
+  try {
+    const response = await fetch('/assets/data/data.json');
+    const data = await response.json();
+    if (data.dashboard.profileVisitChart) {
+      chartData.profileVisitChart = data.dashboard.profileVisitChart;
+    }
+    if (data.dashboard.visitorsProfile) {
+      chartData.visitorsProfile = data.dashboard.visitorsProfile;
+    }
+  } catch (error) {
+    console.log('Using default chart data');
+  }
+
+  return chartData;
+}
+
 var optionsProfileVisit = {
   annotations: {
     position: "back",
@@ -15,8 +45,8 @@ var optionsProfileVisit = {
   plotOptions: {},
   series: [
     {
-      name: "sales",
-      data: [9, 20, 30, 20, 10, 20, 30, 20, 10, 20, 30, 20],
+      name: "visits",
+      data: [12, 25, 35, 28, 18, 26, 38, 32, 22, 30, 42, 35],
     },
   ],
   colors: "#435ebe",
@@ -36,9 +66,13 @@ var optionsProfileVisit = {
       "Dec",
     ],
   },
+  yaxis: {
+    min: 0,
+    max: 30,
+  },
 }
 let optionsVisitorsProfile = {
-  series: [70, 30],
+  series: [65, 35],
   labels: ["Male", "Female"],
   colors: ["#435ebe", "#55c6e8"],
   chart: {
@@ -159,9 +193,40 @@ var chartIndonesia = new ApexCharts(
   optionsIndonesia
 )
 
-chartIndonesia.render()
-chartAmerica.render()
-chartIndia.render()
-chartEurope.render()
-chartProfileVisit.render()
-chartVisitorsProfile.render()
+// Initialize charts with data from JSON
+initializeCharts().then(chartData => {
+  // Update Profile Visit chart with JSON data
+  optionsProfileVisit.series = [{
+    name: "visits",
+    data: chartData.profileVisitChart.data
+  }];
+  optionsProfileVisit.xaxis.categories = chartData.profileVisitChart.categories;
+  
+  // Update Visitors Profile chart with JSON data
+  optionsVisitorsProfile.series = chartData.visitorsProfile.series;
+  optionsVisitorsProfile.labels = chartData.visitorsProfile.labels;
+  
+  // Recreate charts with updated options
+  chartProfileVisit = new ApexCharts(
+    document.querySelector("#chart-profile-visit"),
+    optionsProfileVisit
+  );
+  chartVisitorsProfile = new ApexCharts(
+    document.getElementById("chart-visitors-profile"),
+    optionsVisitorsProfile
+  );
+  
+  // Render all charts
+  chartIndonesia.render();
+  chartAmerica.render();
+  chartIndia.render();
+  chartEurope.render();
+  chartProfileVisit.render();
+  chartVisitorsProfile.render();
+  
+  // Make charts globally available for data binding (after render)
+  window.chartProfileVisit = chartProfileVisit;
+  window.chartVisitorsProfile = chartVisitorsProfile;
+  
+  console.log('Charts initialized with data:', chartData);
+});

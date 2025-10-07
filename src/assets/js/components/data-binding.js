@@ -16,6 +16,7 @@ class DataBinding {
     this.bindRecentMessages();
     this.bindCurrentUser();
     this.bindProfileVisitsByRegion();
+    // Charts are now initialized directly in dashboard.js
     this.addCommandMenuTrigger();
   }
 
@@ -90,7 +91,7 @@ class DataBinding {
     const messages = this.data.dashboard.recentMessages.slice(0, 3);
     
     const messagesHTML = messages.map(message => `
-      <div class="recent-message d-flex px-4 py-3">
+      <div class="recent-message d-flex px-4 py-3 align-items-center position-relative">
         <div class="avatar avatar-lg">
           <img src="${message.avatar}" alt="${message.name}">
         </div>
@@ -98,7 +99,11 @@ class DataBinding {
           <h5 class="mb-1">${message.name}</h5>
           <h6 class="text-muted mb-0">${message.username}</h6>
         </div>
-        ${message.unread > 0 ? `<span class="badge bg-primary ms-auto">${message.unread}</span>` : ''}
+        ${message.unread > 0 ? `
+          <span class="badge rounded-pill bg-primary ms-auto" style="min-width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
+            ${message.unread}
+          </span>
+        ` : ''}
       </div>
     `).join('');
 
@@ -163,6 +168,63 @@ class DataBinding {
         }
       }
     });
+  }
+
+  updateCharts() {
+    if (!this.data) return;
+
+    // Function to check and update charts
+    const tryUpdateCharts = (attempts = 0) => {
+      if (attempts > 20) {
+        console.warn('Charts not found after multiple attempts');
+        return;
+      }
+
+      // Update Profile Visit Chart
+      if (window.chartProfileVisit && this.data.dashboard.profileVisitChart) {
+        try {
+          // Use updateSeries for data update
+          window.chartProfileVisit.updateSeries([{
+            name: "visits",
+            data: this.data.dashboard.profileVisitChart.data
+          }]);
+          
+          // Update x-axis categories separately
+          window.chartProfileVisit.updateOptions({
+            xaxis: {
+              categories: this.data.dashboard.profileVisitChart.categories
+            }
+          }, false, true);
+          
+          console.log('Profile Visit Chart updated with data:', this.data.dashboard.profileVisitChart.data);
+        } catch (e) {
+          console.error('Error updating Profile Visit Chart:', e);
+        }
+      } else if (attempts < 20) {
+        setTimeout(() => tryUpdateCharts(attempts + 1), 200);
+        return;
+      }
+
+      // Update Visitors Profile Chart
+      if (window.chartVisitorsProfile && this.data.dashboard.visitorsProfile) {
+        try {
+          // Use updateSeries for donut/pie charts
+          window.chartVisitorsProfile.updateSeries(this.data.dashboard.visitorsProfile.series);
+          
+          // Update labels
+          window.chartVisitorsProfile.updateOptions({
+            labels: this.data.dashboard.visitorsProfile.labels
+          }, false, true);
+          
+          console.log('Visitors Profile Chart updated with data:', this.data.dashboard.visitorsProfile.series);
+        } catch (e) {
+          console.error('Error updating Visitors Profile Chart:', e);
+        }
+      }
+    };
+
+    // Start trying to update charts
+    setTimeout(() => tryUpdateCharts(), 100);
   }
 
   addCommandMenuTrigger() {

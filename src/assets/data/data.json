@@ -162,6 +162,14 @@
       "avatar": "assets/static/images/faces/1.jpg",
       "role": "Moderator",
       "joinDate": "March 2023"
+    },
+    "profileVisitChart": {
+      "data": [12, 25, 35, 28, 18, 26, 38, 32, 22, 30, 42, 35],
+      "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    "visitorsProfile": {
+      "series": [65, 35],
+      "labels": ["Male", "Female"]
     }
   },
   "navigation": {
