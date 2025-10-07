@@ -1,0 +1,306 @@
+{
+  "dashboard": {
+    "stats": [
+      {
+        "id": 1,
+        "title": "Profile Views",
+        "value": "120,500",
+        "icon": "iconly-boldShow",
+        "color": "purple",
+        "trend": "+10.2%",
+        "trendDirection": "up"
+      },
+      {
+        "id": 2,
+        "title": "Followers",
+        "value": "190,200",
+        "icon": "iconly-boldProfile",
+        "color": "blue",
+        "trend": "+6.7%",
+        "trendDirection": "up"
+      },
+      {
+        "id": 3,
+        "title": "Following",
+        "value": "82,300",
+        "icon": "iconly-boldAdd-User",
+        "color": "green",
+        "trend": "+2.8%",
+        "trendDirection": "up"
+      },
+      {
+        "id": 4,
+        "title": "Saved Posts",
+        "value": "98",
+        "icon": "iconly-boldBookmark",
+        "color": "red",
+        "trend": "-1.9%",
+        "trendDirection": "down"
+      }
+    ],
+    "profileVisitsByRegion": [
+      {
+        "id": 1,
+        "region": "Europe",
+        "visits": 900,
+        "color": "primary",
+        "percentage": 29.7
+      },
+      {
+        "id": 2,
+        "region": "America",
+        "visits": 410,
+        "color": "success",
+        "percentage": 13.5
+      },
+      {
+        "id": 3,
+        "region": "India",
+        "visits": 700,
+        "color": "warning",
+        "percentage": 22.1
+      },
+      {
+        "id": 4,
+        "region": "Indonesia",
+        "visits": 980,
+        "color": "danger",
+        "percentage": 32.3
+      },
+      {
+        "id": 5,
+        "region": "Australia",
+        "visits": 160,
+        "color": "info",
+        "percentage": 5.3
+      }
+    ],
+    "latestComments": [
+      {
+        "id": 1,
+        "name": "Sarah Johnson",
+        "username": "@sarahj",
+        "avatar": "assets/static/images/faces/5.jpg",
+        "comment": "Congrats on your new job! Wishing you all the best.",
+        "timestamp": "1 hour ago"
+      },
+      {
+        "id": 2,
+        "name": "Michael Chen",
+        "username": "@michaelc",
+        "avatar": "assets/static/images/faces/2.jpg",
+        "comment": "Really helpful post! Can you share more tips?",
+        "timestamp": "3 hours ago"
+      },
+      {
+        "id": 3,
+        "name": "Singh Eknoor",
+        "username": "@singhe",
+        "avatar": "assets/static/images/faces/8.jpg",
+        "comment": "Your creativity is inspiring! Keep it up.",
+        "timestamp": "2 days ago"
+      },
+      {
+        "id": 4,
+        "name": "Rani Jhadav",
+        "username": "@ranij",
+        "avatar": "assets/static/images/faces/3.jpg",
+        "comment": "Absolutely love this! Where did you learn to design?",
+        "timestamp": "3 days ago"
+      },
+      {
+        "id": 5,
+        "name": "David Martinez",
+        "username": "@davidm",
+        "avatar": "assets/static/images/faces/4.jpg",
+        "comment": "Thanks for the resource, it helped a lot!",
+        "timestamp": "4 days ago"
+      }
+    ],
+    "recentMessages": [
+      {
+        "id": 1,
+        "name": "Hank Schrader",
+        "username": "@hankschrader",
+        "avatar": "assets/static/images/faces/4.jpg",
+        "lastMessage": "Let's meet for coffee later?",
+        "timestamp": "10m ago",
+        "unread": 2
+      },
+      {
+        "id": 2,
+        "name": "Dean Winchester",
+        "username": "@imdean",
+        "avatar": "assets/static/images/faces/5.jpg",
+        "lastMessage": "I'll send the files soon.",
+        "timestamp": "2h ago",
+        "unread": 1
+      },
+      {
+        "id": 3,
+        "name": "John Dodol",
+        "username": "@dodoljohn",
+        "avatar": "assets/static/images/faces/1.jpg",
+        "lastMessage": "Did you get my last message?",
+        "timestamp": "4h ago",
+        "unread": 0
+      },
+      {
+        "id": 4,
+        "name": "Emma Watson",
+        "username": "@emmaw",
+        "avatar": "assets/static/images/faces/5.jpg",
+        "lastMessage": "See you at the meeting tomorrow.",
+        "timestamp": "2d ago",
+        "unread": 0
+      }
+    ],
+    "currentUser": {
+      "name": "Jane Duck",
+      "username": "@janeducky",
+      "email": "jane.duck@example.com",
+      "avatar": "assets/static/images/faces/1.jpg",
+      "role": "Moderator",
+      "joinDate": "March 2023"
+    }
+  },
+  "navigation": {
+    "quickActions": [
+      {
+        "id": 1,
+        "name": "New User",
+        "icon": "bi-person-plus",
+        "action": "createUser",
+        "shortcut": "Ctrl+U"
+      },
+      {
+        "id": 2,
+        "name": "Dashboard",
+        "icon": "bi-house",
+        "action": "goToDashboard",
+        "shortcut": "Ctrl+H"
+      },
+      {
+        "id": 3,
+        "name": "Settings",
+        "icon": "bi-gear",
+        "action": "openSettings",
+        "shortcut": "Ctrl+."
+      },
+      {
+        "id": 4,
+        "name": "Search Users",
+        "icon": "bi-search",
+        "action": "searchUsers",
+        "shortcut": "Ctrl+K"
+      },
+      {
+        "id": 5,
+        "name": "View Reports",
+        "icon": "bi-file-earmark-text",
+        "action": "viewReports",
+        "shortcut": "Ctrl+R"
+      },
+      {
+        "id": 6,
+        "name": "Messages",
+        "icon": "bi-chat",
+        "action": "openMessages",
+        "shortcut": "Ctrl+M"
+      },
+      {
+        "id": 7,
+        "name": "Notifications",
+        "icon": "bi-bell",
+        "action": "openNotifications",
+        "shortcut": "Ctrl+N"
+      },
+      {
+        "id": 8,
+        "name": "Dark Mode Toggle",
+        "icon": "bi-moon",
+        "action": "toggleTheme",
+        "shortcut": "Ctrl+D"
+      }
+    ],
+    "recentPages": [
+      {
+        "id": 1,
+        "name": "User Profile",
+        "url": "account-profile.html",
+        "icon": "bi-person"
+      },
+      {
+        "id": 2,
+        "name": "Data Tables",
+        "url": "table-datatable.html",
+        "icon": "bi-table"
+      },
+      {
+        "id": 3,
+        "name": "Charts",
+        "url": "ui-chart-apexcharts.html",
+        "icon": "bi-bar-chart"
+      }
+    ]
+  },
+  "notifications": [
+    {
+      "id": 1,
+      "title": "New like on your post",
+      "message": "Emma Watson liked your latest post",
+      "timestamp": "2 minutes ago",
+      "type": "like",
+      "read": false,
+      "icon": "bi-heart"
+    },
+    {
+      "id": 2,
+      "title": "System Maintenance",
+      "message": "Scheduled maintenance at 2 AM tonight",
+      "timestamp": "30 minutes ago",
+      "type": "system",
+      "read": false,
+      "icon": "bi-wrench"
+    },
+    {
+      "id": 3,
+      "title": "New follower",
+      "message": "Singh Eknoor started following you",
+      "timestamp": "2 hours ago",
+      "type": "social",
+      "read": true,
+      "icon": "bi-person-plus"
+    },
+    {
+      "id": 4,
+      "title": "Report Generated",
+      "message": "Your weekly report is ready to download",
+      "timestamp": "2 days ago",
+      "type": "report",
+      "read": true,
+      "icon": "bi-file-earmark-check"
+    }
+  ],
+  "analytics": {
+    "monthlyVisits": [
+      { "month": "Jan", "visits": 4300 },
+      { "month": "Feb", "visits": 5200 },
+      { "month": "Mar", "visits": 4950 },
+      { "month": "Apr", "visits": 6300 },
+      { "month": "May", "visits": 7200 },
+      { "month": "Jun", "visits": 7000 },
+      { "month": "Jul", "visits": 8600 },
+      { "month": "Aug", "visits": 9300 },
+      { "month": "Sep", "visits": 8900 },
+      { "month": "Oct", "visits": 10400 },
+      { "month": "Nov", "visits": 11600 },
+      { "month": "Dec", "visits": 12100 }
+    ],
+    "deviceBreakdown": [
+      { "device": "Desktop", "percentage": 47, "count": 55000 },
+      { "device": "Mobile", "percentage": 36, "count": 44200 },
+      { "device": "Tablet", "percentage": 17, "count": 19900 }
+    ]
+  }
+}

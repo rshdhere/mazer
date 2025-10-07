@@ -1,5 +1,8 @@
 <h1 align="center">Mazer Dashboard</h1>
 
+> **📋 ASSIGNMENT NOTE**: This is a customized version of Mazer for the Final Internship Assignment.  
+> **[📖 View Assignment Documentation](ASSIGNMENT_README.md)** | **[📝 View Changes Summary](CHANGES.md)**
+
 ![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
 
 <p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>

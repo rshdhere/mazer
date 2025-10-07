@@ -5,4 +5,8 @@ featherIcons.replace()
 
 // Mazer internal JS. Include this in your project to get
 // the sidebar running.
-import "./mazer" 
+import "./mazer"
+
+// Import custom components
+import "./components/command-menu"
+import "./components/data-binding" 
