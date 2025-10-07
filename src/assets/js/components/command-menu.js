@@ -23,7 +23,12 @@ class CommandMenu {
     try {
       const response = await fetch('/assets/data/data.json');
       this.data = await response.json();
-      this.filteredActions = this.data.navigation.quickActions;
+      // Combine all pages and quick actions
+      this.allItems = [
+        ...(this.data.navigation.allPages || []).map(page => ({ ...page, type: 'page' })),
+        ...(this.data.navigation.quickActions || []).map(action => ({ ...action, type: 'action' }))
+      ];
+      this.filteredActions = this.allItems;
     } catch (error) {
       console.error('Failed to load command menu data:', error);
       this.filteredActions = [];
@@ -90,22 +95,55 @@ class CommandMenu {
   }
 
   renderActions(filter = '') {
-    if (!this.data) return;
+    if (!this.allItems) return;
 
-    this.filteredActions = this.data.navigation.quickActions.filter(action =>
-      action.name.toLowerCase().includes(filter.toLowerCase()) ||
-      action.action.toLowerCase().includes(filter.toLowerCase())
-    );
+    // Filter items
+    this.filteredActions = this.allItems.filter(item => {
+      const searchText = filter.toLowerCase();
+      return (
+        item.name.toLowerCase().includes(searchText) ||
+        (item.category && item.category.toLowerCase().includes(searchText)) ||
+        (item.action && item.action.toLowerCase().includes(searchText)) ||
+        (item.url && item.url.toLowerCase().includes(searchText))
+      );
+    });
 
-    this.listElement.innerHTML = this.filteredActions.map((action, index) => `
-      <div class="command-menu-item ${index === this.selectedIndex ? 'selected' : ''}" data-index="${index}" data-action="${action.action}">
-        <div class="command-menu-item-content">
-          <i class="${action.icon} command-menu-item-icon"></i>
-          <span class="command-menu-item-text">${action.name}</span>
-        </div>
-        <kbd class="command-menu-item-shortcut">${action.shortcut}</kbd>
-      </div>
-    `).join('');
+    // Group by category
+    const grouped = {};
+    this.filteredActions.forEach(item => {
+      const category = item.category || (item.type === 'action' ? 'Quick Actions' : 'Other');
+      if (!grouped[category]) {
+        grouped[category] = [];
+      }
+      grouped[category].push(item);
+    });
+
+    // Render grouped items
+    let html = '';
+    let currentIndex = 0;
+
+    Object.keys(grouped).sort().forEach(category => {
+      html += `<div class="command-menu-category">${category}</div>`;
+      grouped[category].forEach(item => {
+        const isSelected = currentIndex === this.selectedIndex;
+        html += `
+          <div class="command-menu-item ${isSelected ? 'selected' : ''}" 
+               data-index="${currentIndex}" 
+               data-type="${item.type}"
+               ${item.url ? `data-url="${item.url}"` : ''}
+               ${item.action ? `data-action="${item.action}"` : ''}>
+            <div class="command-menu-item-content">
+              <i class="${item.icon} command-menu-item-icon"></i>
+              <span class="command-menu-item-text">${item.name}</span>
+            </div>
+            ${item.shortcut ? `<kbd class="command-menu-item-shortcut">${item.shortcut}</kbd>` : ''}
+          </div>
+        `;
+        currentIndex++;
+      });
+    });
+
+    this.listElement.innerHTML = html;
 
     // Update selected index if out of bounds
     if (this.selectedIndex >= this.filteredActions.length) {
@@ -193,8 +231,13 @@ class CommandMenu {
     this.listElement.addEventListener('click', (e) => {
       const item = e.target.closest('.command-menu-item');
       if (item) {
-        const action = item.dataset.action;
-        this.executeAction(action);
+        const type = item.dataset.type;
+        if (type === 'page' && item.dataset.url) {
+          window.location.href = item.dataset.url;
+          this.close();
+        } else if (type === 'action' && item.dataset.action) {
+          this.executeAction(item.dataset.action);
+        }
       }
     });
 
@@ -243,8 +286,13 @@ class CommandMenu {
 
   executeSelected() {
     if (this.filteredActions.length > 0) {
-      const action = this.filteredActions[this.selectedIndex];
-      this.executeAction(action.action);
+      const item = this.filteredActions[this.selectedIndex];
+      if (item.type === 'page' && item.url) {
+        window.location.href = item.url;
+        this.close();
+      } else if (item.type === 'action' && item.action) {
+        this.executeAction(item.action);
+      }
     }
   }
 
@@ -261,6 +309,10 @@ class CommandMenu {
       },
       openSettings: () => {
         window.location.href = 'account-profile.html';
+      },
+      searchPages: () => {
+        // Just keep the menu open for searching
+        this.inputElement.focus();
       },
       searchUsers: () => {
         alert('Search Users action triggered!');

@@ -6,9 +6,9 @@
   inset: 0;
   z-index: 9999;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 12vh;
+  padding: 2rem 0;
 
   &-backdrop {
     position: fixed;
@@ -26,6 +26,7 @@
     position: relative;
     width: 100%;
     max-width: 640px;
+    margin: 0 auto;
     padding: 0 1rem;
     transform: scale(0.95);
     opacity: 0;
@@ -130,6 +131,20 @@
       color: var(--bs-secondary);
       padding: 0.5rem 0.75rem 0.25rem;
       margin-bottom: 0.25rem;
+    }
+  }
+
+  &-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--bs-secondary);
+    padding: 0.75rem 1rem 0.5rem;
+    margin-top: 0.5rem;
+
+    &:first-child {
+      margin-top: 0;
     }
   }
 
