@@ -15,6 +15,7 @@ class DataBinding {
     this.bindLatestComments();
     this.bindRecentMessages();
     this.bindCurrentUser();
+    this.bindProfileVisitsByRegion();
     this.addCommandMenuTrigger();
   }
 
@@ -128,6 +129,40 @@ class DataBinding {
         </div>
       </div>
     `;
+  }
+
+  bindProfileVisitsByRegion() {
+    if (!this.data || !this.data.dashboard.profileVisitsByRegion) return;
+
+    // Find all rows in the profile visits card
+    const profileVisitsCard = document.querySelector('.col-12.col-xl-4 .card .card-body');
+    if (!profileVisitsCard) return;
+
+    const rows = profileVisitsCard.querySelectorAll('.row');
+    
+    // Get the regions data (limit to first 4 for the UI)
+    const regions = this.data.dashboard.profileVisitsByRegion.slice(0, 4);
+
+    // Update each row with data from JSON
+    regions.forEach((region, index) => {
+      if (rows[index]) {
+        const row = rows[index];
+        
+        // Update region name
+        const regionName = row.querySelector('h5.mb-0.ms-3');
+        if (regionName) regionName.textContent = region.region;
+        
+        // Update visit count
+        const visitCount = row.querySelector('.col-5 h5.mb-0.text-end');
+        if (visitCount) visitCount.textContent = region.visits;
+        
+        // Update color indicator
+        const colorIcon = row.querySelector('svg.bi');
+        if (colorIcon) {
+          colorIcon.className = `bi text-${region.color}`;
+        }
+      }
+    });
   }
 
   addCommandMenuTrigger() {
